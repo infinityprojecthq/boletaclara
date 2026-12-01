@@ -19,9 +19,11 @@
     calc();
   }
   document.addEventListener("DOMContentLoaded", function () {
+    var year = new Date().getFullYear();
+    $("c-year").value = year < 2027 ? "2026" : (year < 2028 ? "2027" : "2028");
     ["c-year", "c-mode"].forEach(function (id) { $(id).addEventListener("change", calc); });
     $("c-amount").addEventListener("input", reformat);
-    $("y").textContent = new Date().getFullYear();
+    $("y").textContent = year;
     calc();
   });
 })();
